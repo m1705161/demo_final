@@ -134,5 +134,5 @@ with DAG(
     run_spark_pi = PythonOperator(
         task_id="submit_and_wait_spark_pi",
         python_callable=submit_and_wait_spark_pi,
-        op_kwargs={"run_id": "{{ ts_nodash }}"},
+        op_kwargs={"run_id": "{{ run_id }}"},
     )
