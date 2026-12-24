@@ -218,7 +218,16 @@ def run_dds(spark, args):
         .drop("rn")
     )
 
-    deduped.createOrReplaceTempView("dds_src")
+    dds_src = deduped.select(
+        "city", "latitude", "longitude", "timezone", "observed_at",
+        "temperature_c", "apparent_temperature_c", "relative_humidity_pct",
+        "precipitation_mm", "rain_mm", "snowfall_cm", "weather_code",
+        "cloud_cover_pct", "surface_pressure_hpa", "wind_speed_kmh",
+        "wind_direction_deg",
+        F.col("ingest_ts").alias("ingestion_ts"),
+        "source",
+    )
+    dds_src.createOrReplaceTempView("dds_src")
     spark.sql(
         f"""
         MERGE INTO {DDS_TABLE} AS t
